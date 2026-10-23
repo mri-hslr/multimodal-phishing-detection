@@ -1,46 +1,71 @@
-import ipaddress
-import socket
+import shutil
 import sys
+import threading
+import time
+from collections import defaultdict, deque
 from pathlib import Path
-from urllib.parse import urlparse
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from predict_html import predict
+from data.collect_webpage import OUT, sample_id
+from security import is_public_url
 
 app = FastAPI(title="HTML Phishing Detector")
+
+MAX_PER_MIN = 5                       # checks per visitor per minute
+_hits = defaultdict(deque)
+_lock = threading.Lock()
+_slots = threading.BoundedSemaphore(2)  # at most 2 browsers at the same time
 
 
 class Req(BaseModel):
     url: str
 
 
-def check_url_is_safe_to_open(url):
-    p = urlparse(url)
-    if p.scheme not in ("http", "https") or not p.hostname:
-        raise HTTPException(400, "Please enter a full URL starting with http:// or https://")
-    try:
-        infos = socket.getaddrinfo(p.hostname, None)
-    except socket.gaierror:
-        raise HTTPException(400, "This website name could not be found.")
-    for info in infos:
-        ip = ipaddress.ip_address(info[4][0])
-        if (ip.is_private or ip.is_loopback or ip.is_link_local
-                or ip.is_reserved or ip.is_multicast):
-            raise HTTPException(400, "This address is not allowed.")
+def client_ip(request):
+    xff = request.headers.get("x-forwarded-for")
+    if xff:
+        return xff.split(",")[-1].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def rate_limited(ip):
+    now = time.time()
+    with _lock:
+        q = _hits[ip]
+        while q and now - q[0] > 60:
+            q.popleft()
+        if len(q) >= MAX_PER_MIN:
+            return True
+        q.append(now)
+        return False
 
 
 @app.post("/api/check")
-def check(req: Req):  # plain def: FastAPI runs it in a thread, Playwright needs that
+def check(req: Req, request: Request):  # plain def: runs in a thread (Playwright needs that)
+    if rate_limited(client_ip(request)):
+        raise HTTPException(429, "Too many checks. Please wait a minute.")
+
     url = req.url.strip()
-    check_url_is_safe_to_open(url)
-    r = predict(url)
+    if len(url) > 2000 or not is_public_url(url):
+        raise HTTPException(400, "Please enter a full public URL starting with http:// or https://")
+
+    if not _slots.acquire(blocking=False):
+        raise HTTPException(503, "The server is busy. Please try again in a minute.")
+    try:
+        r = predict(url)
+    finally:
+        _slots.release()
+        # do not keep other people's pages on the server
+        shutil.rmtree(OUT / sample_id(url), ignore_errors=True)
+
     if "error" in r:
-        raise HTTPException(502, "Could not open this page: " + r["error"])
+        raise HTTPException(502, "Could not open this page (it may be offline, blocked or too slow).")
 
     p = r["phishing_probability"]
     f = r["features"]

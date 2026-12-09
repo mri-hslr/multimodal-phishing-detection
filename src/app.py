@@ -9,9 +9,26 @@ import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+from urllib.parse import urlsplit, urlunsplit
+
+def normalize_url(url):
+    url = url.strip()
+    parts = urlsplit(url)
+
+    # Remove only the slash after the domain
+    path = "" if parts.path == "/" else parts.path
+
+    return urlunsplit((
+        parts.scheme,
+        parts.netloc,
+        path,
+        parts.query,
+        parts.fragment
+    ))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from predict_html import predict
+from predict_url import predict_url
 from data.collect_webpage import OUT, sample_id
 from security import is_public_url
 
@@ -22,10 +39,8 @@ _hits = defaultdict(deque)
 _lock = threading.Lock()
 _slots = threading.BoundedSemaphore(2)  # at most 2 browsers at the same time
 
-
 class Req(BaseModel):
     url: str
-
 
 def client_ip(request):
     xff = request.headers.get("x-forwarded-for")
@@ -51,9 +66,9 @@ def check(req: Req, request: Request):  # plain def: runs in a thread (Playwrigh
     if rate_limited(client_ip(request)):
         raise HTTPException(429, "Too many checks. Please wait a minute.")
 
-    url = req.url.strip()
-    if len(url) > 2000 or not is_public_url(url):
-        raise HTTPException(400, "Please enter a full public URL starting with http:// or https://")
+    url = normalize_url(req.url)
+    # if len(url) > 2000 or not is_public_url(url):
+    #     raise HTTPException(400, "Please enter a full public URL starting with http:// or https://")
 
     if not _slots.acquire(blocking=False):
         raise HTTPException(503, "The server is busy. Please try again in a minute.")
@@ -82,6 +97,25 @@ def check(req: Req, request: Request):  # plain def: runs in a thread (Playwrigh
     return {"url": url, "verdict": r["verdict"],
             "phishing_probability": p, "notes": notes}
 
+@app.post("/api/check-url")
+def check_url(req: Req, request: Request):
+
+    if rate_limited(client_ip(request)):
+        raise HTTPException(429, "Too many checks. Please wait a minute.")
+
+    url = normalize_url(req.url.strip())
+
+    # if len(url) > 2000 or not is_public_url(url):
+    #     raise HTTPException(
+    #         400,
+    #         "Please enter a full public URL starting with http:// or https://"
+    #     )
+
+    try:
+        return predict_url(url)
+    except Exception as e:
+        print("URL prediction error:", repr(e))
+        raise HTTPException(500, "URL prediction failed.")
 
 PAGE = """<!doctype html>
 <html><head><meta charset="utf-8">
@@ -98,27 +132,73 @@ PAGE = """<!doctype html>
 <h2>Phishing Checker (HTML model)</h2>
 <p>Paste a website link. We open it safely, read its HTML, and predict.</p>
 <input id="u" placeholder="https://example.com">
-<button id="b">Check</button>
+<button onClick="checkURL()">Check URL</button>
+<button onClick="checkHTML()">Check HTML</button>
 <div id="out"></div>
-<p><small>Prototype. It looks only at the page HTML, not the URL or the look of the page.
-It can be wrong. Never trust it alone.</small></p>
+<p><small>Prototype. It looks only at the page HTML and the URL or the look of the page.
+It can be wrong.</small></p>
 <script>
-const out=document.getElementById("out");
-document.getElementById("b").onclick=async()=>{
-  out.style.display="block"; out.className="err"; out.textContent="Checking... (can take 10-20 seconds)";
-  try{
-    const r=await fetch("/api/check",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({url:document.getElementById("u").value})});
-    const d=await r.json();
-    if(!r.ok){out.textContent=d.detail;return;}
-    out.className=d.verdict==="PHISHING"?"bad":"good";
-    out.textContent="";
-    const h=document.createElement("b");
-    h.textContent=d.verdict+" (phishing probability "+(d.phishing_probability*100).toFixed(1)+"%)";
-    out.appendChild(h);
-    d.notes.forEach(n=>{const p=document.createElement("div");p.textContent="- "+n;out.appendChild(p);});
-  }catch(e){out.textContent="Something went wrong.";}
-};
+const out = document.getElementById("out");
+
+async function runCheck(endpoint, modelName) {
+
+    const url = document.getElementById("u").value;
+
+    out.style.display = "block";
+    out.className = "err";
+    out.textContent = "Checking using " + modelName + "...";
+
+    try {
+
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({url: url})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            out.textContent = data.detail || "Something went wrong.";
+            return;
+        }
+
+        out.className =
+            data.verdict === "PHISHING" ? "bad" : "good";
+
+        out.textContent = "";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent =
+            modelName + ": " + data.verdict;
+
+        out.appendChild(heading);
+
+        const probability = document.createElement("p");
+
+        probability.textContent =
+            "Phishing Probability: " +
+            (data.phishing_probability * 100).toFixed(2) + "%";
+
+        out.appendChild(probability);
+
+    } catch (error) {
+
+        out.className = "err";
+        out.textContent = "Something went wrong.";
+
+    }
+}
+function checkURL() {
+    runCheck("/api/check-url", "URL Model");
+}
+
+function checkHTML() {
+    runCheck("/api/check", "HTML Model");
+}
 </script></body></html>"""
 
 

@@ -29,6 +29,8 @@ def normalize_url(url):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from predict_html import predict
 from predict_url import predict_url
+from fusion.adaptive_fusion import predict_fused
+from fusion.static_fusion import fuse_probabilities
 from data.collect_webpage import OUT, sample_id
 from security import is_public_url
 
@@ -117,6 +119,69 @@ def check_url(req: Req, request: Request):
         print("URL prediction error:", repr(e))
         raise HTTPException(500, "URL prediction failed.")
 
+@app.post("/api/check-fused")
+def check_fused(req: Req, request: Request):
+
+    if rate_limited(client_ip(request)):
+        raise HTTPException(429, "Too many checks. Please wait a minute.")
+
+    url = normalize_url(req.url.strip())
+
+    if not _slots.acquire(blocking=False):
+        raise HTTPException(503, "The server is busy. Please try again in a minute.")
+
+    try:
+        result = predict_fused(url)
+        return result
+
+    except Exception as e:
+        print("Adaptive fusion prediction error:", repr(e))
+        raise HTTPException(500, "Adaptive prediction failed.")
+
+    finally:
+        _slots.release()
+        shutil.rmtree(OUT / sample_id(url), ignore_errors=True)
+
+@app.post("/api/check-static")
+def check_static(req: Req, request: Request):
+
+    if rate_limited(client_ip(request)):
+        raise HTTPException(429, "Too many checks. Please wait a minute.")
+
+    url = normalize_url(req.url.strip())
+
+    if not _slots.acquire(blocking=False):
+        raise HTTPException(503, "The server is busy. Please try again in a minute.")
+
+    try:
+        url_result = predict_url(url)
+        html_result = predict(url)
+
+        if "error" in html_result:
+            html_probability = None
+        else:
+            html_probability = html_result["phishing_probability"]
+
+        result = fuse_probabilities(
+            url_result["phishing_probability"],
+            html_probability
+        )
+
+        return {
+            "url": url,
+            **result,
+            "url_probability": url_result["phishing_probability"],
+            "html_probability": html_probability
+        }
+
+    except Exception as e:
+        print("Static fusion prediction error:", repr(e))
+        raise HTTPException(500, "Static fusion prediction failed.")
+
+    finally:
+        _slots.release()
+        shutil.rmtree(OUT / sample_id(url), ignore_errors=True)
+
 PAGE = """<!doctype html>
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -134,6 +199,8 @@ PAGE = """<!doctype html>
 <input id="u" placeholder="https://example.com">
 <button onClick="checkURL()">Check URL</button>
 <button onClick="checkHTML()">Check HTML</button>
+<button onClick="checkAdaptive()">Check Adaptive (URL + HTML)</button>
+<button onClick="checkStatic()">Check Static Fusion (URL + HTML)</button>
 <div id="out"></div>
 <p><small>Prototype. It looks only at the page HTML and the URL or the look of the page.
 It can be wrong.</small></p>
@@ -199,7 +266,17 @@ function checkURL() {
 function checkHTML() {
     runCheck("/api/check", "HTML Model");
 }
+
+function checkAdaptive() {
+    runCheck("/api/check-fused", "Adaptive Fusion");
+}
+
+function checkStatic() {
+    runCheck("/api/check-static", "Static Fusion");
+}
 </script></body></html>"""
+
+
 
 
 @app.get("/", response_class=HTMLResponse)

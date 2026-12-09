@@ -8,9 +8,9 @@ import pandas as pd
 import tldextract
 
 # Project root: new_major/
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 
-MODEL_PATH = ROOT / "HTML_features" / "models" / "url_model_xgb_17features.joblib"
+MODEL_PATH = ROOT / "models" / "url_model_xgb_17features.joblib"
 
 # Load the trained model once
 bundle = joblib.load(MODEL_PATH)

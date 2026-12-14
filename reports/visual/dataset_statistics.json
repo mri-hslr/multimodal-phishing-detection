@@ -1,0 +1,60 @@
+{
+  "dataset_record_count": 460,
+  "legacy_existing": {
+    "pages": 460,
+    "labels_unreviewed": {
+      "0": 407,
+      "1": 53
+    },
+    "train_pages": 330,
+    "train_phishing": 37,
+    "unique_hostnames": 451,
+    "unique_domain_estimates": 448,
+    "domain_method": "known multi-label suffix table; estimate only"
+  },
+  "staging": {
+    "records": 0,
+    "captured_images": 0,
+    "approved_labels": {},
+    "pending_review": 0
+  },
+  "targets": {
+    "phishing": 300,
+    "legitimate": 500,
+    "approved_phishing_remaining": 300,
+    "approved_legitimate_remaining": 500
+  },
+  "all_labelled_rows_domain_estimate": {
+    "phishing_domains": 41,
+    "legitimate_domains": 407
+  },
+  "dimensions": {
+    "1280x800": 460
+  },
+  "quality_flags": {
+    "ok": 451,
+    "near_uniform_or_blank": 9
+  },
+  "duplicates": {
+    "exact_groups": 9,
+    "exact_group_members": 22,
+    "exact_cross_split_pairs": 5,
+    "dhash_near_hamming_threshold": 2,
+    "dhash_near_pairs": 125,
+    "dhash_near_cross_split_pairs": 29,
+    "near_hash_is_review_signal_only": true
+  },
+  "split_integrity": {
+    "hostname_cross_split_count": 0,
+    "exact_duplicate_cross_split_count": 5,
+    "staging_hostname_overlap_with_fixed_test": 0,
+    "staging_exact_overlap_with_fixed_test": 0,
+    "fixed_test_rows_modified": 0
+  },
+  "label_consistency": {
+    "approved_exact_duplicate_conflict_groups": 0,
+    "approved_hostname_label_conflicts": 0,
+    "all_labeled_exact_duplicate_conflict_groups": 1,
+    "all_labeled_hostname_conflicts": 0
+  }
+}

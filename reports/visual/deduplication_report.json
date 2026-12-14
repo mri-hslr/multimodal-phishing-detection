@@ -1,0 +1,945 @@
+{
+  "exact_duplicate_groups": [
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot",
+      "screenshot",
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ]
+  ],
+  "exact_duplicate_cross_split_pairs": [
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ]
+  ],
+  "near_duplicate_pairs_hamming_le_2": [
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "test"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "validation",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 1,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "test"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "test",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "test",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 2,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "train",
+      "split_b": "train"
+    },
+    {
+      "sample_id_a": "screenshot",
+      "sample_id_b": "screenshot",
+      "distance": 0,
+      "split_a": "validation",
+      "split_b": "train"
+    }
+  ],
+  "near_cross_split_pairs": 29,
+  "note": "Difference-hash pairs are candidates for manual review, not automatic removals."
+}

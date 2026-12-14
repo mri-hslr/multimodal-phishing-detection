@@ -1,0 +1,29 @@
+{
+  "hostname_cross_split": {},
+  "exact_duplicate_cross_split": [
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ],
+    [
+      "screenshot",
+      "screenshot"
+    ]
+  ],
+  "near_duplicate_cross_split_pair_count": 29,
+  "staging_hostname_overlap_with_fixed_test": [],
+  "staging_exact_overlap_with_fixed_test": [],
+  "policy": "Staging is never assigned to the fixed test split; do not merge until reviewed."
+}

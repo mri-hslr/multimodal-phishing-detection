@@ -16,8 +16,10 @@ MODEL_PATH = ROOT / "models" / "url_model_xgb_17features.joblib"
 bundle = joblib.load(MODEL_PATH)
 
 model = bundle["model"]
-FEATURES = bundle["features"]
+FEATURES = bundle.get("features", [])
 THRESHOLD = float(bundle["threshold"])
+FEATURE_VERSION = bundle.get("feature_version", "legacy_percent_v1")
+INPUT_TYPE = bundle.get("input_type", "handcrafted_features")
 
 extractor = tldextract.TLDExtract(
     suffix_list_urls=(),
@@ -46,8 +48,15 @@ def extract_features(url):
     letters = sum(c.isalpha() for c in url)
     digits = sum(c.isdigit() for c in url)
 
-    obfuscated = re.findall(r"%[0-9a-fA-F]{2}", url)
-    no_obfuscated = len(obfuscated)
+    encoded_bytes = [int(value, 16) for value in re.findall(r"%([0-9a-fA-F]{2})", url)]
+    if FEATURE_VERSION == "encoded_alphanumeric_v2":
+        # URL-encoding structural delimiters (%2F, %3F, %3D) is ordinary.
+        # Count encoded ASCII letters/digits as the stronger obfuscation signal.
+        no_obfuscated = sum(chr(value).isascii() and chr(value).isalnum()
+                            for value in encoded_bytes)
+    else:
+        # Preserve the original feature semantics for the currently shipped model.
+        no_obfuscated = len(encoded_bytes)
 
     equals_count = url.count("=")
     qmark_count = url.count("?")
@@ -80,12 +89,15 @@ def extract_features(url):
     }
 
 def predict_url(url):
-    features = extract_features(url)
-
-    # Keep exactly the feature order used during training
-    X = pd.DataFrame([features])[FEATURES]
-
-    probability = float(model.predict_proba(X)[0, 1])
+    if INPUT_TYPE == "raw_url_text":
+        # Text pipelines (for example character n-gram TF-IDF + logistic regression)
+        # consume the URL itself and include their own fitted vectorizer.
+        probability = float(model.predict_proba([url])[0, 1])
+    else:
+        features = extract_features(url)
+        # Keep exactly the feature order used during training.
+        X = pd.DataFrame([features])[FEATURES]
+        probability = float(model.predict_proba(X)[0, 1])
 
     prediction = int(probability >= THRESHOLD)
 

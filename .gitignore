@@ -1,4 +1,6 @@
 data/
+!src/data/
+!src/data/collect_screenshots.py
 .venv/
 __pycache__/
 *.pyc

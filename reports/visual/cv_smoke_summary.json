@@ -1,0 +1,48 @@
+{
+  "config": {
+    "backbone": "efficientnet_b0",
+    "pretrained": "ImageNet",
+    "loss": "weighted",
+    "sampler": "none",
+    "augmentation": "mild",
+    "folds": 2,
+    "seed": 42,
+    "batch_size": 16,
+    "head_lr": 0.0003,
+    "backbone_lr": 1e-05,
+    "early_stopping_patience": 3,
+    "unfreeze_epoch": 2,
+    "unfreeze_scope": "upper"
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "roc_auc": 0.6772317534166908,
+      "best_epoch": 1,
+      "n": 200,
+      "phishing": 19,
+      "training_seconds": 136.8688221250195
+    },
+    {
+      "fold": 2,
+      "roc_auc": 0.5878453038674033,
+      "best_epoch": 1,
+      "n": 201,
+      "phishing": 20,
+      "training_seconds": 139.92236850003246
+    }
+  ],
+  "pooled_oof": {
+    "page_level_roc_auc": 0.6381923785238702,
+    "page_level_pr_auc": 0.1530284655500058,
+    "page_level_precision_at_website_threshold": 0.1743119266055046,
+    "page_level_recall_at_website_threshold": 0.48717948717948717,
+    "website_level_roc_auc": 0.6180532986675333,
+    "website_level_pr_auc": 0.12510632107588573,
+    "website_level_precision": 0.14285714285714285,
+    "website_level_recall": 0.4411764705882353,
+    "website_level_f1": 0.2158273381294964
+  },
+  "oof_threshold": 0.5,
+  "threshold_policy": "website-level grouped OOF; maximize recall among thresholds with precision >= 0.50"
+}
